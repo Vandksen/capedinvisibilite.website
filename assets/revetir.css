@@ -1,0 +1,34 @@
+/* Bouton « Revêtir la cape » de l'en-tête : deux choix, en ligne ou avec installation */
+.revetir { position: relative; }
+.revetir > summary { list-style: none; cursor: pointer; }
+.revetir > summary::-webkit-details-marker { display: none; }
+.revetir > summary .chevron { transition: transform .15s ease; }
+.revetir[open] > summary .chevron { transform: rotate(90deg); }
+.revetir-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(300px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 20px 40px -20px rgba(17, 54, 219, .35), 0 2px 8px rgba(27, 36, 80, .08);
+}
+.revetir-menu a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.revetir-menu a strong { color: var(--blue); font-weight: 500; }
+.revetir-menu a span { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.revetir-menu a:hover, .revetir-menu a:focus-visible, .revetir-menu a[aria-current="page"] { background: rgba(17, 54, 219, .08); }
+@media (prefers-reduced-motion: reduce) { .revetir > summary .chevron { transition: none; } }

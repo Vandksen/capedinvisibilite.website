@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr" data-sw="../sw.js" data-portee="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- La page ne peut rien charger ni envoyer hors de ce site : aucun traceur, aucun tiers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Cape d'invisibilité</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <!-- Application installable (PWA) : manifeste, icônes, couleur de la barre -->
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#1136DB">
+  <meta name="apple-mobile-web-app-title" content="Cape">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="navigateur.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="intro">Le traitement a lieu dans votre navigateur : aucun fichier n'est envoyé sur Internet.</p>
+      <h1 class="titre-icone"><img src="cape.png" alt="" width="40" height="40">Cape d'<em>invisibilité</em></h1>
+    </header>
+
+    <div id="chargement" class="chargement" role="status" aria-live="polite">
+      <p id="chargement-texte">Préparation de l'outil dans votre navigateur…</p>
+      <progress id="chargement-barre" max="1" value="0"></progress>
+      <p class="aide">Au premier usage, le navigateur télécharge l'outil depuis ce site (environ 12 Mo transférés, une seule fois). Il le garde ensuite et fonctionne même hors connexion.</p>
+    </div>
+
+    <section class="etape">
+      <div class="etape-tete">
+        <span class="etape-num" aria-hidden="true">1</span>
+        <div class="etape-titre">
+          <h2>Pseudonymiser <em>vos fichiers</em></h2>
+          <p class="aide-section">Masquez un ou plusieurs fichiers Word, Excel ou FEC avant de les utiliser
+            dans une IA. Vous téléchargez une archive ZIP avec les fichiers pseudonymisés et leur table de
+            correspondance. Le nom de chaque fichier porte la référence de sa table (« .cloak-3f9a1c »).</p>
+        </div>
+      </div>
+
+      <div id="mise-a-jour" class="encart mise-a-jour" role="alert" hidden>
+        <p class="encart-titre">Mise à jour</p>
+        <p id="mise-a-jour-texte"></p>
+        <a class="bouton" href="./">Recharger la page</a>
+      </div>
+      <form id="formulaire" novalidate>
+        <div class="champ">
+          <label for="mot_de_passe">Mot de passe de la table (facultatif)</label>
+          <div class="mdp">
+            <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="new-password">
+            <button class="voir" type="button" data-champ="mot_de_passe" aria-pressed="false" hidden>Afficher</button>
+          </div>
+          <span class="aide">Sans mot de passe, la table est un classeur Excel en clair (.xlsx) : toute personne qui l'obtient lit les vraies valeurs. Avec un mot de passe, elle est chiffrée (.map) ; conservez-le : sans lui, la table est illisible.</span>
+        </div>
+        <fieldset class="options">
+          <legend>Options</legend>
+          <label class="case"><input id="figer_valeurs" name="figer_valeurs" type="checkbox" value="1">
+            <span><strong>Figer les valeurs</strong> (Excel) : chaque formule est remplacée par son résultat. L'IA lit les totaux sans recalculer le classeur, mais le fichier rétabli n'a plus de formules.</span></label>
+          <label class="case"><input id="retirer_images" name="retirer_images" type="checkbox" value="1">
+            <span><strong>Retirer les images</strong> (Word) : captures, scans et signatures sont remplacés par « [image retirée] ». Elles ne reviennent pas au rétablissement.</span></label>
+        </fieldset>
+        <label id="zone-existante" class="zone compacte secondaire" for="table-existante">
+          <span class="zone-titre">Table existante (facultatif)</span>
+          <span class="zone-aide" data-defaut="Pour ajouter des fichiers à une table déjà créée : .xlsx ou .map">Pour ajouter des fichiers à une table déjà créée : .xlsx ou .map</span>
+          <input id="table-existante" name="table" type="file" accept=".xlsx,.map">
+        </label>
+        <label id="zone" class="zone" for="fichier">
+          <span class="zone-titre">Déposez vos fichiers ici</span>
+          <span class="zone-aide">ou cliquez pour les choisir — .docx, .xlsx, FEC (.txt), un ou plusieurs</span>
+          <input id="fichier" name="fichier" type="file" accept=".docx,.xlsx,.txt" multiple>
+        </label>
+      </form>
+
+      <div id="avancement" class="avancement" hidden>
+        <progress id="avancement-barre" max="1"></progress>
+        <span id="avancement-texte"></span>
+      </div>
+      <p id="statut" class="statut" role="status" aria-live="polite"></p>
+
+      <div class="encart a-savoir">
+        <p class="encart-titre">À savoir avant l'envoi</p>
+        <ul>
+          <li>Excel : les tableaux croisés dynamiques et les liaisons vers d'autres classeurs sont retirés du classeur pseudonymisé, car leurs données d'origine y restaient en clair. Les valeurs affichées restent dans les cellules, pseudonymisées.</li>
+          <li>Word : les images (captures d'écran, scans, signatures) sont conservées telles quelles, sauf si vous cochez « Retirer les images ». Un nom ou un numéro visible dans une image n'est pas masqué.</li>
+          <li>Excel : sans « Figer les valeurs », les formules restent des formules ; une IA qui lit le classeur sans le recalculer peut voir des totaux vides.</li>
+          <li>Relisez toujours le fichier pseudonymisé avant de l'envoyer : c'est vous qui validez ce qui part.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="etape">
+      <div class="etape-tete">
+        <span class="etape-num" aria-hidden="true">2</span>
+        <div class="etape-titre">
+          <h2>Utiliser <em>l'IA</em></h2>
+          <p class="aide-section">L'IA travaille sur le fichier pseudonymisé : elle ne voit ni les noms,
+            ni les numéros d'origine.</p>
+        </div>
+      </div>
+      <ol class="liste">
+        <li>Ouvrez le fichier pseudonymisé et relisez-le : c'est vous qui validez ce qui part.</li>
+        <li>Envoyez les fichiers pseudonymisés à l'IA de votre choix. Avec une même table, une même valeur porte le même code dans tous les fichiers : l'IA peut les combiner.</li>
+        <li>Enregistrez la réponse de l'IA dans un fichier : .docx, .xlsx, .txt, .csv ou .md.</li>
+      </ol>
+      <p class="encart">N'envoyez jamais la table (.xlsx ou .map) à l'IA, et gardez-la sur votre poste.</p>
+    </section>
+
+    <section class="etape">
+      <div class="etape-tete">
+        <span class="etape-num" aria-hidden="true">3</span>
+        <div class="etape-titre">
+          <h2>Rétablir <em>les vraies valeurs</em></h2>
+          <p class="aide-section">Déposez un fichier pseudonymisé ou la réponse de l'IA, avec la table de
+            correspondance (.xlsx ou .map) sortie de l'archive ZIP.</p>
+        </div>
+      </div>
+
+      <form id="retablir" novalidate>
+        <div class="zones">
+          <label id="zone-retablir" class="zone compacte" for="fichier-retablir">
+            <span class="zone-titre">Fichier à rétablir</span>
+            <span class="zone-aide" data-defaut=".docx, .xlsx, .txt, .csv, .md">.docx, .xlsx, .txt, .csv, .md</span>
+            <input id="fichier-retablir" name="fichier" type="file" accept=".docx,.xlsx,.txt,.csv,.md">
+          </label>
+          <label id="zone-table" class="zone compacte" for="table">
+            <span class="zone-titre">Table de correspondance</span>
+            <span class="zone-aide" data-defaut="fichier .xlsx ou .map">fichier .xlsx ou .map</span>
+            <input id="table" name="table" type="file" accept=".xlsx,.map">
+          </label>
+        </div>
+        <div class="champ">
+          <label for="mot_de_passe_retablir">Mot de passe de la table (table chiffrée .map seulement)</label>
+          <div class="mdp">
+            <input id="mot_de_passe_retablir" name="mot_de_passe" type="password" autocomplete="current-password">
+            <button class="voir" type="button" data-champ="mot_de_passe_retablir" aria-pressed="false" hidden>Afficher</button>
+          </div>
+        </div>
+        <button id="bouton-retablir" type="submit">Rétablir et télécharger</button>
+      </form>
+
+      <p id="statut-retablir" class="statut" role="status" aria-live="polite"></p>
+
+      <p class="encart">Au rétablissement, les vraies valeurs reviennent, mais leur casse et la mise en forme peuvent changer : une valeur écrite de plusieurs façons (« DUPONT », « Dupont ») reprend la graphie la plus fréquente. Un FEC non modifié, lui, revient à l'identique.</p>
+    </section>
+
+    <footer class="pied">
+      <span class="version" id="version">Version navigateur</span>
+      <span class="liens">
+        <a href="../installation.html">Version à installer (PC, Mac)</a>
+        <a href="NOTICE.md">Listes de mots : sources et licences</a>
+      </span>
+      <button id="installer" class="installer" type="button" hidden>Installer l'application</button>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

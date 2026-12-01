@@ -1,0 +1,11 @@
+/* Compléments de la page navigateur : préparation de l'outil, avancement, installation. */
+.chargement { padding: 16px 20px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+.chargement p { margin: 0 0 8px; }
+.chargement .aide { margin: 8px 0 0; }
+.chargement.erreur p:first-child { color: var(--erreur); }
+.chargement[hidden], .avancement[hidden], .mise-a-jour[hidden] { display: none; }
+progress { width: 100%; height: 8px; accent-color: var(--blue); }
+.avancement { display: flex; flex-direction: column; gap: 6px; margin: 16px 0 0; font-size: 15px; color: var(--muted); }
+.pied .liens { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.installer { margin-left: auto; }
+.installer[hidden] { display: none; }
