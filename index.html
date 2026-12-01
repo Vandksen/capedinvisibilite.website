@@ -419,6 +419,23 @@ details[open] summary span { transform: rotate(45deg); }
 }
 #contact .wrap { width: 100%; }
 #contact h2 { max-width: 620px; }
+/* Parallaxe (grand écran) : la photo est un calque plus haut que la section, que parallaxe.js
+   fait glisser plus lentement que le défilement ; immobile si moins d'animations est demandé */
+@media (min-width: 761px) {
+  #contact { position: relative; overflow: hidden; isolation: isolate; background-image: none; }
+  #contact::before {
+    content: "";
+    position: absolute;
+    inset: -30% 0;
+    z-index: -1;
+    background: url("assets/fond-contact.jpg") center / cover no-repeat;
+    transform: translate3d(0, var(--parallaxe, 0px), 0);
+    will-change: transform;
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  #accueil .compare { will-change: transform; }
+}
 @media (max-width: 760px) {
   #contact {
     background-image: linear-gradient(rgba(10, 26, 120, .45), rgba(10, 26, 120, .45)), url("assets/fond-contact.jpg");
@@ -443,6 +460,7 @@ details[open] summary span { transform: rotate(45deg); }
 <link rel="stylesheet" href="assets/revetir.css">
 <script src="assets/revetir.js" defer></script>
 <script src="assets/consentement.js" defer></script>
+<script src="assets/parallaxe.js" defer></script>
 <!-- pwa:debut -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1136DB">
