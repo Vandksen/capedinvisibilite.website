@@ -5,31 +5,74 @@
   "lang": "fr",
   "dir": "ltr",
   "id": "./",
-  "start_url": "./",
+  "start_url": "en-ligne/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F4EFE3",
   "theme_color": "#1136DB",
-  "categories": ["productivity", "business", "utilities"],
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
   "icons": [
-    { "src": "assets/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "assets/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "assets/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icone-masquable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Revêtir la cape en ligne", "short_name": "En ligne", "url": "en-ligne/", "icons": [{ "src": "assets/icone-192.png", "sizes": "192x192" }] },
-    { "name": "Documentation", "url": "documentation.html" },
-    { "name": "Installation sur le poste", "url": "installation.html" }
+    {
+      "name": "Revêtir la cape en ligne",
+      "short_name": "En ligne",
+      "url": "en-ligne/",
+      "icons": [
+        {
+          "src": "assets/icone-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Documentation",
+      "url": "documentation.html"
+    },
+    {
+      "name": "Installation sur le poste",
+      "url": "installation.html"
+    }
   ],
   "file_handlers": [
     {
       "action": "en-ligne/",
       "accept": {
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
-        "text/plain": [".txt"]
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+          ".docx"
+        ],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ],
+        "text/plain": [
+          ".txt"
+        ]
       }
     }
   ],
-  "launch_handler": { "client_mode": "focus-existing" }
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  }
 }
