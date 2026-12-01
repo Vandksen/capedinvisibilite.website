@@ -1,16 +1,15 @@
 // Effet de parallaxe discret sur la page d'accueil (grand écran seulement, et jamais si le
 // visiteur a demandé moins d'animations) :
 // - la carte « Avant / Après » de l'accueil défile un peu moins vite que le texte ;
-// - la photo de fond de « Contact » défile plus lentement que la section ;
-// - la section Sécurité est une fenêtre sur la tempête : son image glisse nettement moins vite.
+// - la photo de fond de « Contact » et celle de « Sécurité » (tempête) défilent plus lentement que
+//   leur section, avec le même réglage.
 // Rien n'est chargé : le script ne fait que déplacer des éléments déjà présents.
 (() => {
   const calme = matchMedia("(prefers-reduced-motion: reduce)");
   const large = matchMedia("(min-width: 761px)");
   const carte = document.querySelector("#accueil .compare");
-  const contact = document.querySelector("#contact");
-  const bande = document.querySelector("#securite");
-  if (!carte && !contact && !bande) return;
+  const fonds = [...document.querySelectorAll("#contact, #securite")];
+  if (!carte && !fonds.length) return;
 
   let attente = false;
 
@@ -25,27 +24,16 @@
       carte.style.transform = y ? `translate3d(0, ${y.toFixed(1)}px, 0)` : "";
     }
 
-    if (contact) {
-      // La photo glisse de -25 % à +25 % de la hauteur de la section pendant sa traversée de l'écran
-      const r = contact.getBoundingClientRect();
+    // Photo de fond : elle glisse de -25 % à +25 % de la hauteur de sa section pendant que celle-ci
+    // traverse l'écran (calque plus haut de 30 %, réglé dans index.html)
+    for (const section of fonds) {
+      const r = section.getBoundingClientRect();
       if (actif && r.bottom > 0 && r.top < h) {
         const avance = (h - r.top) / (h + r.height);          // 0 à l'entrée, 1 à la sortie
         const decalage = (avance - 0.5) * r.height * 0.5;
-        contact.style.setProperty("--parallaxe", `${decalage.toFixed(1)}px`);
+        section.style.setProperty("--parallaxe", `${decalage.toFixed(1)}px`);
       } else if (!actif) {
-        contact.style.removeProperty("--parallaxe");
-      }
-    }
-
-    if (bande) {
-      // Fenêtre : l'image suit 35 % du défilement pendant la traversée de l'écran
-      const r = bande.getBoundingClientRect();
-      if (actif && r.bottom > 0 && r.top < h) {
-        const avance = (h - r.top) / (h + r.height);
-        const decalage = (avance - 0.5) * (h + r.height) * 0.35;
-        bande.style.setProperty("--parallaxe", `${decalage.toFixed(1)}px`);
-      } else if (!actif) {
-        bande.style.removeProperty("--parallaxe");
+        section.style.removeProperty("--parallaxe");
       }
     }
   }

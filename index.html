@@ -437,8 +437,8 @@ details[open] summary span { transform: rotate(45deg); }
   #accueil .compare { will-change: transform; }
 }
 /* Sécurité (« Rien ne sort de l'application ») : fond tempête sous un voile bleu pour la
-   lisibilité. Grand écran : l'image (calque plus haut que la section) glisse plus lentement que la
-   page, grâce à parallaxe.js ; ailleurs, elle reste fixe */
+   lisibilité. Grand écran : même parallaxe que Contact (calque plus haut de 30 %, parallaxe.js) ;
+   ailleurs, l'image reste fixe */
 #securite {
   background: linear-gradient(rgba(10, 30, 150, .62), rgba(10, 30, 150, .62)),
     var(--blue) url("assets/fond-tempete.jpg") center / cover no-repeat;
@@ -448,7 +448,7 @@ details[open] summary span { transform: rotate(45deg); }
   #securite::before {
     content: "";
     position: absolute;
-    inset: -60% 0;
+    inset: -30% 0;
     z-index: -1;
     background: linear-gradient(rgba(10, 30, 150, .62), rgba(10, 30, 150, .62)),
       url("assets/fond-tempete.jpg") center / cover no-repeat;
