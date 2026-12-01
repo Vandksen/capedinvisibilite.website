@@ -71,7 +71,8 @@ def retablir(nom, contenu, table, mot_de_passe):
 async function demarrer() {
   const debut = performance.now();
   avancement("Chargement de Python", 0.05);
-  const description = await (await fetch(new URL("cape.json", base))).json();
+  // Description de la version : toujours celle du serveur (jamais une copie périmée du cache HTTP)
+  const description = await (await fetch(new URL("cape.json", base), { cache: "no-cache" })).json();
   const pyodide = await loadPyodide({
     indexURL: new URL("pyodide/", base).href,
     // Pyodide n'affiche rien dans la console et ne cherche aucun paquet ailleurs

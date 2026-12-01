@@ -30,12 +30,26 @@
       if (attente) attente.avancement(data.etape, data.ratio);
     } else if (data.type === "pret") {
       etatPret = data.etat;
+      // Démarrage réussi après un rechargement automatique : l'adresse redevient propre
+      if (new URL(location.href).searchParams.has("recharge")) {
+        const propre = new URL(location.href);
+        propre.searchParams.delete("recharge");
+        history.replaceState(null, "", propre.href);
+      }
       chargement.hidden = true;
       document.body.classList.add("pret");
       window.capeChargement = data.duree;
       montrerVersion(data.etat);
       garderOutil();
     } else if (data.type === "echec") {
+      // Juste après une publication, la page peut mêler deux versions : un seul rechargement
+      // (repéré dans l'adresse, sans rien stocker) remet tout d'aplomb
+      const adresse = new URL(location.href);
+      if (!adresse.searchParams.has("recharge")) {
+        adresse.searchParams.set("recharge", "1");
+        location.replace(adresse.href);
+        return;
+      }
       el("chargement-texte").textContent =
         "L'outil n'a pas pu démarrer dans ce navigateur. Essayez un navigateur récent (Chrome, Edge, Firefox, Safari) ou la version à installer.";
       chargement.classList.add("erreur");
