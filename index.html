@@ -436,6 +436,26 @@ details[open] summary span { transform: rotate(45deg); }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
   #accueil .compare { will-change: transform; }
 }
+/* Sécurité (« Rien ne sort de l'application ») : fond tempête sous un voile bleu pour la
+   lisibilité. Grand écran : l'image (calque plus haut que la section) glisse plus lentement que la
+   page, grâce à parallaxe.js ; ailleurs, elle reste fixe */
+#securite {
+  background: linear-gradient(rgba(10, 30, 150, .62), rgba(10, 30, 150, .62)),
+    var(--blue) url("assets/fond-tempete.jpg") center / cover no-repeat;
+}
+@media (min-width: 761px) {
+  #securite { position: relative; overflow: hidden; isolation: isolate; background: var(--blue); }
+  #securite::before {
+    content: "";
+    position: absolute;
+    inset: -60% 0;
+    z-index: -1;
+    background: linear-gradient(rgba(10, 30, 150, .62), rgba(10, 30, 150, .62)),
+      url("assets/fond-tempete.jpg") center / cover no-repeat;
+    transform: translate3d(0, var(--parallaxe, 0px), 0);
+    will-change: transform;
+  }
+}
 @media (max-width: 760px) {
   #contact {
     background-image: linear-gradient(rgba(10, 26, 120, .45), rgba(10, 26, 120, .45)), url("assets/fond-contact.jpg");
